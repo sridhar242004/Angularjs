@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngularJS Mastery - Learning Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <style>
+          :root {
+            --primary-color: #dd1b16;
+            --secondary-color: #0f4c75;
+            --accent-color: #3282b8;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            min-height: 600px;
+            padding: 0;
+        }
+
+        .lesson-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .lesson-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .lesson-item.active {
+            background: rgba(255,255,255,0.2);
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .lesson-item.completed {
+            background: rgba(40, 167, 69, 0.2);
+        }
+
+        .lesson-item.completed::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            color: var(--success-color);
+        }
+
+        .content-area {
+            padding: 30px;
+            min-height: 600px;
+        }
+
+        .lesson-title {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .code-editor {
+            background: #2d3748;
+            border-radius: 8px;
+            padding: 20px;
+            color: #e2e8f0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            margin: 20px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .run-button {
+            background: var(--success-color);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .run-button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .quiz-container {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(221, 27, 22, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success-color);
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .progress-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .challenge-badge {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .certificate-preview {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .floating-element {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .welcome-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .lesson-item {
+                padding: 12px 15px;
+            }
+            
+            .certificate-preview {
+                padding: 30px 20px;
+            }
+        }
+
+        .lesson-content {
+            display: none;
+        }
+
+        .lesson-content.active {
+            display: block;
+        }
+
+        .code-result {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+            border: 1px solid #4a5568;
+        }
+
+        .typing-effect {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end);
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .badge-container {
+            margin-top: 20px;
+        }
+
+        .earned-badge {
+            animation: badge-pop 0.5s ease-out;
+        }
+
+        @keyframes badge-pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .interactive-game {
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fab fa-angular text-danger"></i> AngularJS Mastery
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="badge bg-primary me-2">
+                    <i class="fas fa-trophy"></i> Progress: <span id="overall-progress">0%</span>
+                </span>
+                <button class="btn btn-outline-primary btn-sm" onclick="toggleDashboard()">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <!-- Main Learning Interface -->
+        <div id="learning-interface" class="main-container">
+            <div class="row g-0">
+                <div class="col-lg-3 sidebar">
+                    <div class="p-3 border-bottom border-light">
+                        <h5 class="mb-0"><i class="fas fa-graduation-cap"></i> Course Progress</h5>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progress-bar" style="width: 0%">0%</div>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson-list">
+                        <!-- Lessons will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="col-lg-9 content-area" id="main-content">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="main-container" style="display: none;">
+            <div class="text-center mb-4">
+                <h2><i class="fas fa-chart-line"></i> Your Learning Dashboard</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="stats-card">
+                        <h3 id="completed-lessons">0</h3>
+                        <p>Lessons Completed</p>
+                        <i class="fas fa-check-circle fa-2x text-success"></i>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-card">
+                        <h3 id="quiz-score">0%</h3>
+                        <p>Average Quiz Score</p>
+                        <i class="fas fa-star fa-2x text-warning"></i>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-card">
+                        <h3 id="challenges-completed">0</h3>
+                        <p>Challenges Completed</p>
+                        <i class="fas fa-trophy fa-2x text-primary"></i>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-card">
+                        <h3 id="time-spent">0h</h3>
+                        <p>Time Spent Learning</p>
+                        <i class="fas fa-clock fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="certificate-preview" id="certificate-section" style="display: none;">
+                <h3><i class="fas fa-award"></i> Congratulations!</h3>
+                <p>You've completed the AngularJS Mastery course!</p>
+                <button class="btn btn-light" onclick="downloadCertificate()">
+                    <i class="fas fa-download"></i> Download Certificate (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        // Application State
+        const appState = {
+            currentLesson: 0,
+            completedLessons: new Set(),
+            quizScores: [],
+            challengesCompleted: 0,
+            points: 0,
+            startTime: Date.now(),
+            userData: {
+                name: 'Angular Developer'
+            }
+        };
+
+        // Course Content (Added more topics from easy to advanced)
+        const courseContent = [
+            {
+                title: "Introduction to AngularJS",
+                type: "lesson",
+                content: `
+                    <h3>Welcome to AngularJS!</h3>
+                    <p>AngularJS is a powerful JavaScript framework developed by Google for building dynamic web applications. It extends HTML with additional attributes and brings components, services, and dependency injection to frontend development.</p>
+                    
+                    <h4>What makes AngularJS special?</h4>
+                    <ul>
+                        <li><strong>Two-way Data Binding:</strong> Automatic synchronization between model and view</li>
+                        <li><strong>Dependency Injection:</strong> Better code organization and testing</li>
+                        <li><strong>Directives:</strong> Extend HTML with custom elements and attributes</li>
+                        <li><strong>MVC Architecture:</strong> Separation of concerns for maintainable code</li>
+                    </ul>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Fun Fact:</strong> AngularJS was first released in 2010 and revolutionized how we build web applications!
+                    </div>
+                `,
+                quiz: {
+                    question: "What is the main advantage of two-way data binding in AngularJS?",
+                    options: [
+                        "It makes the application faster",
+                        "It automatically synchronizes data between model and view",
+                        "It reduces code size",
+                        "It improves SEO"
+                    ],
+                    correct: 1
+                }
+            },
+            {
+                title: "Setting Up Your First App",
+                type: "lesson",
+                content: `
+                    <h3>Creating Your First AngularJS Application</h3>
+                    <p>Let's build a simple "Hello World" application to get started with AngularJS!</p>
+                    
+                    <h4>Step 1: HTML Structure</h4>
+                    <p>First, we need to include the AngularJS library and create our app container:</p>
+                    
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html ng-app="myApp"&gt;
+&lt;head&gt;
+    &lt;script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body ng-controller="MainController"&gt;
+    &lt;h1&gt;{{ title }}&lt;/h1&gt;
+    &lt;p&gt;{{ message }}&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                    
+                    <h4>Step 2: JavaScript Module and Controller</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Create the module
+var app = angular.module('myApp', []);
+
+// Create the controller
+app.controller('MainController', function($scope) {
+    $scope.title = 'Hello AngularJS!';
+    $scope.message = 'Welcome to your first Angular application!';
+});</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">Run Code</button>
+                    <div class="code-result" style="display: none;">
+                        <strong>Output:</strong><br>
+                        <h1>Hello AngularJS!</h1>
+                        <p>Welcome to your first Angular application!</p>
+                    </div>
+                `,
+                challenge: "Try changing the title and message to personalize your app!",
+                quiz: {
+                    question: "What does ng-app directive do?",
+                    options: [
+                        "Defines the controller",
+                        "Initializes the AngularJS application",
+                        "Binds data",
+                        "Handles routing"
+                    ],
+                    correct: 1
+                }
+            },
+            {
+                title: "Understanding Directives",
+                type: "lesson",
+                content: `
+                    <h3>AngularJS Directives</h3>
+                    <p>Directives are markers in HTML that tell AngularJS to attach specific behavior to elements. There are built-in directives and you can create custom ones too!</p>
+                    
+                    <h4>Common Built-in Directives:</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>ng-repeat</h5>
+                            <div class="code-editor">
+                                <pre><code class="language-html">&lt;ul&gt;
+    &lt;li ng-repeat="item in items"&gt;
+        {{ item.name }}
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>ng-if</h5>
+                            <div class="code-editor">
+                                <pre><code class="language-html">&lt;div ng-if="showElement"&gt;
+    This appears conditionally
+&lt;/div&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4>Interactive Example:</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">app.controller('DirectiveController', function($scope) {
+    $scope.todos = [
+        { text: 'Learn AngularJS', done: false },
+        { text: 'Build awesome apps', done: false },
+        { text: 'Master directives', done: true }
+    ];
+    
+    $scope.addTodo = function() {
+        $scope.todos.push({
+            text: $scope.newTodo,
+            done: false
+        });
+        $scope.newTodo = '';
+    };
+});</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">Run Interactive Example</button>
+                `,
+                quiz: {
+                    question: "Which directive is used to repeat elements in AngularJS?",
+                    options: ["ng-loop", "ng-repeat", "ng-each", "ng-iterate"],
+                    correct: 1
+                }
+            },
+            {
+                title: "Data Binding Magic",
+                type: "lesson",
+                content: `
+                    <h3>Two-Way Data Binding</h3>
+                    <p>One of AngularJS's most powerful features is two-way data binding. Changes in the model automatically update the view, and vice versa!</p>
+                    
+                    <h4>Example: Real-time Calculator</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;div ng-controller="CalculatorController"&gt;
+    &lt;input type="number" ng-model="num1" placeholder="First number"&gt;
+    &lt;select ng-model="operator"&gt;
+        &lt;option value="+"&gt;+&lt;/option&gt;
+        &lt;option value="-"&gt;-&lt;/option&gt;
+        &lt;option value="*"&gt;*&lt;/option&gt;
+        &lt;option value="/"&gt;/&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;input type="number" ng-model="num2" placeholder="Second number"&gt;
+    &lt;p&gt;Result: {{ calculateResult() }}&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                    
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">app.controller('CalculatorController', function($scope) {
+    $scope.num1 = 0;
+    $scope.num2 = 0;
+    $scope.operator = '+';
+    
+    $scope.calculateResult = function() {
+        var n1 = parseFloat($scope.num1) || 0;
+        var n2 = parseFloat($scope.num2) || 0;
+        
+        switch($scope.operator) {
+            case '+': return n1 + n2;
+            case '-': return n1 - n2;
+            case '*': return n1 * n2;
+            case '/': return n2 !== 0 ? n1 / n2 : 'Cannot divide by zero';
+            default: return 0;
+        }
+    };
+});</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">Try the Calculator</button>
+                    
+                    <div class="alert alert-success mt-3">
+                        <i class="fas fa-magic"></i>
+                        <strong>Magic Moment:</strong> Notice how the result updates automatically as you type! This is two-way data binding in action.
+                    </div>
+                `,
+                challenge: "Add more operators like % (modulo) to the calculator!",
+                quiz: {
+                    question: "What happens when you change a model value in two-way binding?",
+                    options: [
+                        "Only the view updates",
+                        "Only the model updates",
+                        "Both view and model synchronize",
+                        "Nothing happens"
+                    ],
+                    correct: 2
+                }
+            },
+            {
+                title: "Services and Dependency Injection",
+                type: "lesson",
+                content: `
+                    <h3>Services and Dependency Injection</h3>
+                    <p>Services in AngularJS are singleton objects that carry out specific tasks. Dependency Injection (DI) makes it easy to manage dependencies between components.</p>
+                    
+                    <h4>Creating a Custom Service</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Create a service for managing user data
+app.service('UserService', function() {
+    var users = [
+        { id: 1, name: 'John Doe', email: 'john@example.com' },
+        { id: 2, name: 'Jane Smith', email: 'jane@example.com' }
+    ];
+    
+    this.getUsers = function() {
+        return users;
+    };
+    
+    this.addUser = function(user) {
+        user.id = users.length + 1;
+        users.push(user);
+    };
+    
+    this.getUserById = function(id) {
+        return users.find(user => user.id === id);
+    };
+});</code></pre>
+                    </div>
+                    
+                    <h4>Using the Service in a Controller</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Inject the service into the controller
+app.controller('UserController', function($scope, UserService) {
+    // Get users from service
+    $scope.users = UserService.getUsers();
+    
+    // Add new user
+    $scope.addNewUser = function() {
+        if ($scope.newUser && $scope.newUser.name) {
+            UserService.addUser($scope.newUser);
+            $scope.newUser = {}; // Reset form
+        }
+    };
+});</code></pre>
+                    </div>
+                    
+                    <div class="challenge-badge">
+                        <i class="fas fa-trophy"></i> Challenge: Create a TodoService!
+                    </div>
+                `,
+                quiz: {
+                    question: "What is the main benefit of Dependency Injection in AngularJS?",
+                    options: [
+                        "It makes applications faster",
+                        "It makes code more testable and maintainable",
+                        "It reduces file size",
+                        "It improves SEO"
+                    ],
+                    correct: 1
+                }
+            },
+            {
+                title: "Filters and Formatting",
+                type: "lesson",
+                content: `
+                    <h3>AngularJS Filters</h3>
+                    <p>Filters format data for display without changing the original data. They're perfect for formatting dates, currencies, text, and more!</p>
+                    
+                    <h4>Built-in Filters</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Currency Filter</h5>
+                            <div class="code-editor">
+                                <pre><code class="language-html">&lt;p&gt;Price: {{ price | currency }}&lt;/p&gt;
+&lt;!-- Output: Price: $25.99 --&gt;</code></pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Date Filter</h5>
+                            <div class="code-editor">
+                                <pre><code class="language-html">&lt;p&gt;{{ today | date:'fullDate' }}&lt;/p&gt;
+&lt;!-- Output: Monday, January 15, 2024 --&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4>Custom Filter Example</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Create a custom filter to reverse text
+app.filter('reverse', function() {
+    return function(input) {
+        return input ? input.split('').reverse().join('') : '';
+    };
+});
+
+// Usage in template
+// {{ 'Hello World' | reverse }}
+// Output: dlroW olleH</code></pre>
+                    </div>
+                    
+                    <h4>Filter Chaining</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;p&gt;{{ name | uppercase | reverse }}&lt;/p&gt;
+&lt;!-- First applies uppercase, then reverse --&gt;</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">Test Filters</button>
+                `,
+                challenge: "Create a custom filter to capitalize the first letter of each word."
+            },
+            {
+                title: "Routing with ngRoute",
+                type: "lesson",
+                content: `
+                    <h3>Single Page Application Routing</h3>
+                    <p>Transform your app into a true SPA with client-side routing using ngRoute!</p>
+                    
+                    <h4>Setting Up Routes</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Include ngRoute dependency
+var app = angular.module('myApp', ['ngRoute']);
+
+// Configure routes
+app.config(function($routeProvider) {
+    $routeProvider
+    .when('/', {
+        templateUrl: 'views/home.html',
+        controller: 'HomeController'
+    })
+    .when('/about', {
+        templateUrl: 'views/about.html',
+        controller: 'AboutController'
+    })
+    .when('/contact', {
+        templateUrl: 'views/contact.html',
+        controller: 'ContactController'
+    })
+    .otherwise({
+        redirectTo: '/'
+    });
+});</code></pre>
+                    </div>
+                    
+                    <h4>Navigation Template</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;nav&gt;
+    &lt;a href="#/"&gt;Home&lt;/a&gt;
+    &lt;a href="#/about"&gt;About&lt;/a&gt;
+    &lt;a href="#/contact"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;!-- View container --&gt;
+&lt;div ng-view&gt;&lt;/div&gt;</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-route"></i>
+                        <strong>Pro Tip:</strong> Use route parameters like '/user/:id' to create dynamic routes!
+                    </div>
+                `,
+                quiz: {
+                    question: "What module is required for routing in AngularJS?",
+                    options: ["ngAnimate", "ngRoute", "ngTouch", "ngResource"],
+                    correct: 1
+                }
+            },
+            {
+                title: "Forms and Validation",
+                type: "lesson",
+                content: `
+                    <h3>Form Handling and Validation</h3>
+                    <p>AngularJS provides powerful form validation capabilities out of the box!</p>
+                    
+                    <h4>Form with Validation</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;form name="userForm" ng-submit="submitForm()" novalidate&gt;
+    &lt;div class="form-group"&gt;
+        &lt;label&gt;Name:&lt;/label&gt;
+        &lt;input type="text" 
+               name="name" 
+               ng-model="user.name" 
+               required 
+               ng-minlength="2"
+               class="form-control"&gt;
+        &lt;div ng-show="userForm.name王的$dirty && userForm.name.$invalid"&gt;
+            &lt;span ng-show="userForm.name.$error.required"&gt;Name is required&lt;/span&gt;
+            &lt;span ng-show="userForm.name.$error.minlength"&gt;Name too short&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-group"&gt;
+        &lt;label&gt;Email:&lt;/label&gt;
+        &lt;input type="email" 
+               name="email" 
+               ng-model="user.email" 
+               required 
+               class="form-control"&gt;
+        &lt;div ng-show="userForm.email.$dirty && userForm.email.$invalid"&gt;
+            &lt;span ng-show="userForm.email.$error.required"&gt;Email is required&lt;/span&gt;
+            &lt;span ng-show="userForm.email.$error.email"&gt;Invalid email&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;button type="submit" ng-disabled="userForm.$invalid"&gt;
+        Submit
+    &lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                    </div>
+                    
+                    <h4>Controller Logic</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">app.controller('FormController', function($scope) {
+    $scope.user = {};
+    
+    $scope.submitForm = function() {
+        if ($scope.userForm.$valid) {
+            console.log('Form submitted:', $scope.user);
+            // Process form data
+            $scope.message = 'Form submitted successfully!';
+        }
+    };
+});</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">Try Form Validation</button>
+                `,
+                challenge: "Add a password field with validation for minimum length and confirmation."
+            },
+            {
+                title: "HTTP Requests and APIs",
+                type: "lesson",
+                content: `
+                    <h3>Working with APIs using $http</h3>
+                    <p>Learn how to fetch data from external APIs and handle HTTP requests in AngularJS.</p>
+                    
+                    <h4>GET Request Example</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">app.controller('APIController', function($scope, $http) {
+    $scope.users = [];
+    $scope.loading = false;
+    
+    // Fetch users from API
+    $scope.getUsers = function() {
+        $scope.loading = true;
+        $http.get('https://jsonplaceholder.typicode.com/users')
+        .then(function(response) {
+            $scope.users = response.data;
+            $scope.loading = false;
+        })
+        .catch(function(error) {
+            console.error('Error fetching users:', error);
+            $scope.loading = false;
+            $scope.error = 'Failed to load users';
+        });
+    };
+    
+    // POST request example
+    $scope.createUser = function(user) {
+        $http.post('https://jsonplaceholder.typicode.com/users', user)
+        .then(function(response) {
+            $scope.users.push(response.data);
+            $scope.newUser = {}; // Reset form
+        });
+    };
+});</code></pre>
+                    </div>
+                    
+                    <h4>Template with Loading State</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;div ng-controller="APIController"&gt;
+    &lt;button ng-click="getUsers()" ng-disabled="loading"&gt;
+        &lt;span ng-show="loading"&gt;Loading...&lt;/span&gt;
+        &lt;span ng-hide="loading"&gt;Load Users&lt;/span&gt;
+    &lt;/button&gt;
+    
+    &lt;div ng-show="error" class="alert alert-danger"&gt;
+        {{ error }}
+    &lt;/div&gt;
+    
+    &lt;ul&gt;
+        &lt;li ng-repeat="user in users"&gt;
+            {{ user.name }} - {{ user.email }}
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                `,
+                quiz: {
+                    question: "Which service is used for HTTP requests in AngularJS?",
+                    options: ["$request", "$http", "$api", "$fetch"],
+                    correct: 1
+                }
+            },
+            {
+                title: "Custom Directives",
+                type: "lesson",
+                content: `
+                    <h3>Creating Custom Directives</h3>
+                    <p>Build reusable components with custom directives - one of AngularJS's most powerful features!</p>
+                    
+                    <h4>Simple Custom Directive</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Create a reusable user card directive
+app.directive('userCard', function() {
+    return {
+        restrict: 'E',
+        scope: {
+            user: '='
+        },
+        template: \`
+            &lt;div class="card"&gt;
+                &lt;img ng-src="{{ user.avatar }}" alt="{{ user.name }}"&gt;
+                &lt;div class="card-body"&gt;
+                    &lt;h5&gt;{{ user.name }}&lt;/h5&gt;
+                    &lt;p&gt;{{ user.email }}&lt;/p&gt;
+                    &lt;button ng-click="sendMessage()"&gt;Send Message&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        \`,
+        link: function(scope, element, attrs) {
+            scope.sendMessage = function() {
+                alert('Message sent to ' + scope.user.name);
+            };
+        }
+    };
+});</code></pre>
+                    </div>
+                    
+                    <h4>Using the Custom Directive</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;!-- Use the custom directive --&gt;
+&lt;user-card user="currentUser"&gt;&lt;/user-card&gt;
+
+&lt;!-- Or repeat for multiple users --&gt;
+&lt;div ng-repeat="user in users"&gt;
+    &lt;user-card user="user"&gt;&lt;/user-card&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                    
+                    <div class="challenge-badge">
+                        <i class="fas fa-code"></i> Challenge: Create a weather-widget directive!
+                    </div>
+                `,
+                challenge: "Create a directive that displays a tooltip on hover."
+            },
+            {
+                title: "Testing Your AngularJS App",
+                type: "lesson",
+                content: `
+                    <h3>Unit Testing with Jasmine and Karma</h3>
+                    <p>Learn how to write tests for your AngularJS applications to ensure code quality and reliability.</p>
+                    
+                    <h4>Controller Test Example</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">describe('CalculatorController', function() {
+    var $scope, controller;
+    
+    beforeEach(module('myApp'));
+    
+    beforeEach(inject(function($rootScope, $controller) {
+        $scope = $rootScope.$new();
+        controller = $controller('CalculatorController', {
+            $scope: $scope
+        });
+    }));
+    
+    it('should initialize with default values', function() {
+        expect($scope.num1).toBe(0);
+        expect($scope.num2).toBe(0);
+        expect($scope.operator).toBe('+');
+    });
+    
+    it('should calculate addition correctly', function() {
+        $scope.num1 = 5;
+        $scope.num2 = 3;
+        $scope.operator = '+';
+        expect($scope.calculateResult()).toBe(8);
+    });
+    
+    it('should handle division by zero', function() {
+        $scope.num1 = 10;
+        $scope.num2 = 0;
+        $scope.operator = '/';
+        expect($scope.calculateResult()).toBe('Cannot divide by zero');
+    });
+});</code></pre>
+                    </div>
+                    
+                    <h4>Service Test Example</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">describe('UserService', function() {
+    var UserService;
+    
+    beforeEach(module('myApp'));
+    
+    beforeEach(inject(function(_UserService_) {
+        UserService = _UserService_;
+    }));
+    
+    it('should return all users', function() {
+        var users = UserService.getUsers();
+        expect(users.length).toBeGreaterThan(0);
+    });
+    
+    it('should add a new user', function() {
+        var initialCount = UserService.getUsers().length;
+        UserService.addUser({ name: 'Test User', email: 'test@example.com' });
+        expect(UserService.getUsers().length).toBe(initialCount + 1);
+    });
+});</code></pre>
+                    </div>
+                `,
+                quiz: {
+                    question: "What testing framework is commonly used with AngularJS?",
+                    options: ["Mocha", "Jasmine", "Jest", "Cypress"],
+                    correct: 1
+                }
+            },
+            {
+                title: "Performance Optimization",
+                type: "lesson",
+                content: `
+                    <h3>Optimizing AngularJS Performance</h3>
+                    <p>Learn techniques to make your AngularJS applications faster and more efficient.</p>
+                    
+                    <h4>1. One-Time Binding</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;!-- Regular binding (watches for changes) --&gt;
+&lt;p&gt;{{ user.name }}&lt;/p&gt;
+
+&lt;!-- One-time binding (no watchers after first digest) --&gt;
+&lt;p&gt;{{ ::user.name }}&lt;/p&gt;</code></pre>
+                    </div>
+                    
+                    <h4>2. Track By in ng-repeat</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;!-- Without track by (poor performance) --&gt;
+&lt;div ng-repeat="item in items"&gt;{{ item.name }}&lt;/div&gt;
+
+&lt;!-- With track by (better performance) --&gt;
+&lt;div ng-repeat="item in items track by item.id"&gt;
+    {{ item.name }}
+&lt;/div&gt;</code></pre>
+                    </div>
+                    
+                    <h4>3. Limit Watchers</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Bad: Too many watchers
+$scope.expensiveCalculation = function() {
+    // Heavy computation on every digest cycle
+    return heavyComputation($scope.data);
+};
+
+// Good: Cache results
+$scope.$watch('data', function(newVal) {
+    if (newVal) {
+        $scope.cachedResult = heavyComputation(newVal);
+    }
+});</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-performance"></i>
+                        <strong>Performance Tip:</strong> Use Chrome DevTools to profile your app and identify performance bottlenecks!
+                    </div>
+                `,
+                challenge: "Optimize an ng-repeat loop in a large list."
+            },
+            {
+                title: "Animations in AngularJS",
+                type: "lesson",
+                content: `
+                    <h3>Adding Animations with ngAnimate</h3>
+                    <p>Enhance your UI with smooth animations using the ngAnimate module.</p>
+                    
+                    <h4>Setting Up ngAnimate</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Include ngAnimate
+var app = angular.module('myApp', ['ngAnimate']);</code></pre>
+                    </div>
+                    
+                    <h4>Example: Fade Animation</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;div ng-if="showElement" class="fade"&gt;Animated Element&lt;/div&gt;</code></pre>
+                    </div>
+                    <div class="code-editor">
+                        <pre><code class="language-css">.fade.ng-enter { opacity: 0; transition: opacity 0.5s; }
+.fade.ng-enter-active { opacity: 1; }
+.fade.ng-leave { opacity: 1; transition: opacity 0.5s; }
+.fade.ng-leave-active { opacity: 0; }</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">See Animation Demo</button>
+                    <div class="code-result" style="display: none;">
+                        <strong>Demo:</strong><br>
+                        Element fades in and out!
+                    </div>
+                    
+                    <div class="interactive-game">
+                        <h5>Fun Game: Animate a Ball</h5>
+                        <button onclick="playAnimationGame()">Play</button>
+                        <p id="game-result"></p>
+                    </div>
+                `,
+                quiz: {
+                    question: "Which module is used for animations in AngularJS?",
+                    options: ["ngRoute", "ngAnimate", "ngTouch", "ngResource"],
+                    correct: 1
+                }
+            },
+            {
+                title: "Internationalization (i18n)",
+                type: "lesson",
+                content: `
+                    <h3>Internationalization in AngularJS</h3>
+                    <p>Make your app global with i18n support using filters and libraries like angular-translate.</p>
+                    
+                    <h4>Using Built-in Filters</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;p&gt;{{ amount | currency:'EUR' }}&lt;/p&gt;
+&lt;p&gt;{{ date | date:'medium' : 'UTC' }}&lt;/p&gt;</code></pre>
+                    </div>
+                    
+                    <h4>Using angular-translate</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">app.config(function ($translateProvider) {
+  $translateProvider.translations('en', {
+    TITLE: 'Hello',
+    MESSAGE: 'Welcome'
+  });
+  $translateProvider.translations('es', {
+    TITLE: 'Hola',
+    MESSAGE: 'Bienvenido'
+  });
+  $translateProvider.preferredLanguage('en');
+});</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">Switch Languages</button>
+                `,
+                challenge: "Implement language switching in a sample app."
+            },
+            {
+                title: "Security Best Practices",
+                type: "lesson",
+                content: `
+                    <h3>Security in AngularJS</h3>
+                    <p>Protect your app from common vulnerabilities like XSS using $sce and sanitization.</p>
+                    
+                    <h4>Using $sce for Trusted HTML</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">app.controller('SecureController', function($scope, $sce) {
+    $scope.htmlContent = $sce.trustAsHtml('&lt;h1&gt;Safe HTML&lt;/h1&gt;');
+});</code></pre>
+                    </div>
+                    <div class="code-editor">
+                        <pre><code class="language-html">&lt;div ng-bind-html="htmlContent"&gt;&lt;/div&gt;</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-danger">
+                        <i class="fas fa-shield-alt"></i>
+                        <strong>Security Tip:</strong> Always sanitize user input!
+                    </div>
+                `,
+                quiz: {
+                    question: "What service helps with secure HTML binding?",
+                    options: ["$http", "$sce", "$filter", "$route"],
+                    correct: 1
+                }
+            },
+            {
+                title: "Integrating with Other Libraries",
+                type: "lesson",
+                content: `
+                    <h3>Integrating External Libraries</h3>
+                    <p>Combine AngularJS with libraries like jQuery, Bootstrap, or Chart.js for enhanced functionality.</p>
+                    
+                    <h4>Example: Using jQuery in Directive</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">app.directive('jqPlugin', function() {
+    return {
+        link: function(scope, element) {
+            $(element).datepicker();
+        }
+    };
+});</code></pre>
+                    </div>
+                    
+                    <button class="run-button" onclick="runCode(this)">Test Integration</button>
+                `,
+                challenge: "Integrate a charting library to display data."
+            },
+            {
+                title: "Advanced Patterns and Best Practices",
+                type: "lesson",
+                content: `
+                    <h3>Advanced Design Patterns</h3>
+                    <p>Explore patterns like Factory, Provider, and modular architecture for scalable apps.</p>
+                    
+                    <h4>Factory vs Service</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Factory
+app.factory('myFactory', function() {
+    return { method: function() {} };
+});
+
+// Provider
+app.provider('myProvider', function() {
+    this.$get = function() { return { method: function() {} }; };
+});</code></pre>
+                    </div>
+                    
+                    <div class="interactive-game">
+                        <h5>Pattern Matching Game</h5>
+                        <button onclick="playPatternGame()">Play</button>
+                        <p id="pattern-game-result"></p>
+                    </div>
+                `,
+                quiz: {
+                    question: "What is the difference between factory and service?",
+                    options: [
+                        "Factory returns an object, service is a constructor",
+                        "No difference",
+                        "Service returns an object, factory is a constructor",
+                        "Factory is for testing only"
+                    ],
+                    correct: 0
+                }
+            },
+            {
+                title: "Migration to Modern Angular",
+                type: "lesson",
+                content: `
+                    <h3>Migrating from AngularJS to Angular</h3>
+                    <p>Learn strategies to upgrade your AngularJS apps to the latest Angular framework.</p>
+                    
+                    <h4>Hybrid Approach</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">// Use ngUpgrade to run AngularJS and Angular together
+import { UpgradeModule } from '@angular/upgrade/static';</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-arrow-up"></i>
+                        <strong>Migration Tip:</strong> Start with component migration!
+                    </div>
+                `,
+                challenge: "Plan a migration strategy for a simple app."
+            },
+            {
+                title: "Final Project: Todo App",
+                type: "project",
+                content: `
+                    <h3>🎯 Final Challenge: Build a Complete Todo Application</h3>
+                    <p>Put everything you've learned together to build a feature-rich todo application!</p>
+                    
+                    <h4>Requirements:</h4>
+                    <ul class="list-group mb-4">
+                        <li class="list-group-item">✅ Add, edit, and delete todos</li>
+                        <li class="list-group-item">✅ Mark todos as complete/incomplete</li>
+                        <li class="list-group-item">✅ Filter todos (All, Active, Completed)</li>
+                        <li class="list-group-item">✅ Local storage persistence</li>
+                        <li class="list-group-item">✅ Form validation</li>
+                        <li class="list-group-item">✅ Custom directive for todo items</li>
+                        <li class="list-group-item">✅ Add animations and i18n support</li>
+                    </ul>
+                    
+                    <h4>Starter Code Structure:</h4>
+                    <div class="code-editor">
+                        <pre><code class="language-javascript">var todoApp = angular.module('todoApp', ['ngAnimate']);
+
+todoApp.service('TodoService', function() {
+    // Your service implementation here
+});
+
+// Main controller
+todoApp.controller('TodoController', function($scope, TodoService) {
+    // Your controller implementation here
+});
+
+// Custom directive for todo items
+todoApp.directive('todoItem', function() {
+    // Your directive implementation here
+});</code></pre>
+                    </div>
+                    
+                    <div class="challenge-badge">
+                        <i class="fas fa-trophy"></i> Complete this project to earn your certificate!
+                    </div>
+                    
+                    <button class="btn btn-success mt-3" onclick="completeProject()">
+                        <i class="fas fa-check"></i> Submit Project
+                    </button>
+                `
+            }
+        ];
+
+        // Initialize the application
+        function initializeApp() {
+            loadLessons();
+            updateProgress();
+            updateDashboard();
+            loadLesson(0);
+        }
+
+        function loadLessons() {
+            const lessonList = document.getElementById('lesson-list');
+            courseContent.forEach((lesson, index) => {
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'lesson-item';
+                lessonItem.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>${lesson.title}</span>
+                        <small>${lesson.type}</small>
+                    </div>
+                `;
+                lessonItem.onclick = () => loadLesson(index);
+                lessonList.appendChild(lessonItem);
+            });
+        }
+
+        function loadLesson(index) {
+            appState.currentLesson = index;
+            const lesson = courseContent[index];
+            
+            // Update sidebar
+            document.querySelectorAll('.lesson-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // Load content
+            const content = document.getElementById('main-content');
+            let html = `
+                <div class="lesson-content active">
+                    <h2 class="lesson-title">${lesson.title}</h2>
+                    ${lesson.content}
+            `;
+            
+            if (lesson.quiz) {
+                html += createQuizHTML(lesson.quiz, index);
+            }
+            
+            if (lesson.challenge) {
+                html += `
+                    <div class="alert alert-primary mt-4">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Challenge:</strong> ${lesson.challenge}
+                        <button class="btn btn-sm btn-success mt-2" onclick="completeChallenge(${index})">Complete Challenge</button>
+                    </div>
+                `;
+            }
+            
+            html += `
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-secondary" onclick="previousLesson()" ${index === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn btn-primary" onclick="nextLesson()" ${index === courseContent.length - 1 ? 'disabled' : ''}>
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="badge-container"></div>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+            
+            // Highlight code
+            if (typeof Prism !== 'undefined') {
+                Prism.highlightAll();
+            }
+        }
+
+        function createQuizHTML(quiz, lessonIndex) {
+            return `
+                <div class="quiz-container mt-4">
+                    <h4><i class="fas fa-question-circle"></i> Quick Quiz</h4>
+                    <p><strong>${quiz.question}</strong></p>
+                    <div id="quiz-${lessonIndex}">
+                        ${quiz.options.map((option, i) => `
+                            <div class="quiz-option" onclick="selectOption(${lessonIndex}, ${i})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-success mt-3" onclick="checkAnswer(${lessonIndex})" style="display: none;" id="check-btn-${lessonIndex}">
+                        Check Answer
+                    </button>
+                    <div id="quiz-result-${lessonIndex}" style="display: none;"></div>
+                </div>
+            `;
+        }
+
+        function selectOption(lessonIndex, optionIndex) {
+            const quizContainer = document.getElementById(`quiz-${lessonIndex}`);
+            const options = quizContainer.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, i) => {
+                option.classList.toggle('selected', i === optionIndex);
+            });
+            
+            document.getElementById(`check-btn-${lessonIndex}`).style.display = 'block';
+            window.selectedAnswer = optionIndex;
+        }
+
+        function checkAnswer(lessonIndex) {
+            const quiz = courseContent[lessonIndex].quiz;
+            const isCorrect = window.selectedAnswer === quiz.correct;
+            
+            const resultDiv = document.getElementById(`quiz-result-${lessonIndex}`);
+            const options = document.querySelectorAll(`#quiz-${lessonIndex} .quiz-option`);
+            
+            options.forEach((option, i) => {
+                if (i === quiz.correct) {
+                    option.classList.add('correct');
+                } else if (i === window.selectedAnswer && !isCorrect) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            resultDiv.innerHTML = isCorrect ? 
+                '<div class="alert alert-success"><i class="fas fa-check"></i> Correct! Well done! +10 points</div>' :
+                '<div class="alert alert-danger"><i class="fas fa-times"></i> Incorrect. Try again!</div>';
+            resultDiv.style.display = 'block';
+            
+            if (isCorrect) {
+                appState.quizScores.push(100);
+                appState.points += 10;
+                markLessonComplete(lessonIndex);
+                showBadge('Quiz Master');
+            } else {
+                appState.quizScores.push(0);
+            }
+            
+            updateProgress();
+            updateDashboard();
+        }
+
+        function runCode(button) {
+            const resultDiv = button.nextElementSibling;
+            resultDiv.style.display = resultDiv.style.display === 'none' ? 'block' : 'none';
+            
+            // Add some animation
+            if (resultDiv.style.display === 'block') {
+                button.innerHTML = 'Hide Output';
+                resultDiv.style.opacity = '0';
+                setTimeout(() => {
+                    resultDiv.style.opacity = '1';
+                }, 100);
+            } else {
+                button.innerHTML = 'Run Code';
+            }
+        }
+
+        function completeChallenge(index) {
+            appState.challengesCompleted++;
+            appState.points += 20;
+            markLessonComplete(index);
+            showBadge('Challenge Conqueror');
+            alert('Challenge completed! +20 points');
+            updateDashboard();
+        }
+
+        function showBadge(badgeName) {
+            const badgeContainer = document.querySelector('.badge-container');
+            const badge = document.createElement('span');
+            badge.className = 'challenge-badge earned-badge';
+            badge.innerHTML = `<i class="fas fa-medal"></i> ${badgeName}`;
+            badgeContainer.appendChild(badge);
+        }
+
+        function playAnimationGame() {
+            alert('Animating a ball... Imagine a bouncing ball animation!');
+            document.getElementById('game-result').innerHTML = 'You won! +5 points';
+            appState.points += 5;
+            updateDashboard();
+        }
+
+        function playPatternGame() {
+            const patterns = ['Factory', 'Service', 'Provider'];
+            const randomPattern = patterns[Math.floor(Math.random() * patterns.length)];
+            const guess = prompt(`Guess the pattern: ${patterns.join(', ')}`);
+            if (guess === randomPattern) {
+                document.getElementById('pattern-game-result').innerHTML = 'Correct! +15 points';
+                appState.points += 15;
+            } else {
+                document.getElementById('pattern-game-result').innerHTML = 'Wrong! Try again.';
+            }
+            updateDashboard();
+        }
+
+        function markLessonComplete(index) {
+            appState.completedLessons.add(index);
+            document.querySelectorAll('.lesson-item')[index].classList.add('completed');
+            appState.points += 5;
+            updateProgress();
+        }
+
+        function nextLesson() {
+            if (appState.currentLesson < courseContent.length - 1) {
+                markLessonComplete(appState.currentLesson);
+                loadLesson(appState.currentLesson + 1);
+            }
+        }
+
+        function previousLesson() {
+            if (appState.currentLesson > 0) {
+                loadLesson(appState.currentLesson - 1);
+            }
+        }
+
+        function updateProgress() {
+            const progress = (appState.completedLessons.size / courseContent.length) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            const overallProgress = document.getElementById('overall-progress');
+            
+            if (progressBar) {
+                progressBar.style.width = `${progress}%`;
+                progressBar.textContent = `${Math.round(progress)}%`;
+            }
+            
+            if (overallProgress) {
+                overallProgress.textContent = `${Math.round(progress)}%`;
+            }
+            
+            // Show certificate if completed
+            if (progress === 100) {
+                document.getElementById('certificate-section').style.display = 'block';
+            }
+        }
+
+        function updateDashboard() {
+            document.getElementById('completed-lessons').textContent = appState.completedLessons.size;
+            
+            const avgScore = appState.quizScores.length > 0 ? 
+                Math.round(appState.quizScores.reduce((a, b) => a + b, 0) / appState.quizScores.length) : 0;
+            document.getElementById('quiz-score').textContent = `${avgScore}%`;
+            
+            document.getElementById('challenges-completed').textContent = appState.challengesCompleted;
+            
+            const hoursSpent = Math.round((Date.now() - appState.startTime) / (1000 * 60 * 60));
+            document.getElementById('time-spent').textContent = `${hoursSpent}h`;
+        }
+
+        function toggleDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            const learningInterface = document.getElementById('learning-interface');
+            
+            if (dashboard.style.display === 'none') {
+                dashboard.style.display = 'block';
+                learningInterface.style.display = 'none';
+                updateDashboard();
+            } else {
+                dashboard.style.display = 'none';
+                learningInterface.style.display = 'block';
+            }
+        }
+
+        function completeProject() {
+            appState.challengesCompleted++;
+            appState.points += 50;
+            markLessonComplete(appState.currentLesson);
+            
+            setTimeout(() => {
+                alert('🎉 Congratulations! You\'ve completed the AngularJS Mastery course! Check your dashboard for your certificate.');
+                toggleDashboard();
+            }, 500);
+        }
+
+        function downloadCertificate() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Fancy certificate design
+            doc.setFillColor(255, 255, 255);
+            doc.rect(0, 0, 210, 297, 'F'); // White background
+
+            // Border
+            doc.setDrawColor(0, 0, 0);
+            doc.setLineWidth(2);
+            doc.rect(10, 10, 190, 277);
+
+            // Header
+            doc.setFontSize(30);
+            doc.setFont("helvetica", "bold");
+            doc.text("CERTIFICATE OF COMPLETION", 105, 40, { align: 'center' });
+
+            // Icon
+            doc.setFontSize(40);
+            doc.text("🎓", 105, 70, { align: 'center' });
+
+            // Body
+            doc.setFontSize(18);
+            doc.setFont("helvetica", "normal");
+            doc.text(`This certifies that`, 105, 100, { align: 'center' });
+            doc.setFont("helvetica", "bold");
+            doc.text(`${appState.userData.name}`, 105, 115, { align: 'center' });
+            doc.setFont("helvetica", "normal");
+            doc.text(`has successfully completed the`, 105, 130, { align: 'center' });
+            doc.setFont("helvetica", "bold");
+            doc.text(`AngularJS MASTERY COURSE`, 105, 145, { align: 'center' });
+
+            // Details
+            doc.setFontSize(14);
+            doc.text(`Completed: ${new Date().toLocaleDateString()}`, 105, 170, { align: 'center' });
+            const avgScore = appState.quizScores.length > 0 ? Math.round(appState.quizScores.reduce((a, b) => a + b, 0) / appState.quizScores.length) : 0;
+            doc.text(`Average Score: ${avgScore}%`, 105, 185, { align: 'center' });
+            doc.text(`Lessons Completed: ${appState.completedLessons.size}/${courseContent.length}`, 105, 200, { align: 'center' });
+            doc.text(`Total Points Earned: ${appState.points}`, 105, 215, { align: 'center' });
+
+            // Footer
+            doc.setFontSize(12);
+            doc.text("Well done on mastering AngularJS!", 105, 240, { align: 'center' });
+            doc.text("Issued by AngularJS Mastery Platform", 105, 255, { align: 'center' });
+
+            doc.save('AngularJS-Mastery-Certificate.pdf');
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+    </script>
+</body>
+</html>

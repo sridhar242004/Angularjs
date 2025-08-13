@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AngularJS Mastery — INSANE Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Montserrat:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root{
+      --primary: #dd1b16;
+      --primary-glow: #ff4757;
+      --accent: #00d9ff;
+      --accent2: #ff6b9d;
+      --accent3: #7b68ee;
+      --bg: #0a0b0f;
+      --panel-bg: rgba(12,13,20,0.85);
+      --glass: rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.12);
+      --white: #ffffff;
+      --text-muted: #8892b0;
+      --shadow-intense: 0 25px 100px rgba(0,0,0,0.8);
+      --glow-red: 0 0 40px rgba(221,27,22,0.6);
+      --glow-blue: 0 0 40px rgba(0,217,255,0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html, body { 
+      height: 100%; 
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(ellipse at center, #1a1b23 0%, #0a0b0f 70%);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ADVANCED CURSOR */
+    .cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transition: all 0.1s ease;
+    }
+    .cursor-trail {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--primary-glow);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* FLOATING ORBS */
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(1px);
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.6;
+    }
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(221,27,22,0.3), transparent);
+      top: -150px;
+      right: -150px;
+      animation-delay: -2s;
+    }
+    .orb-2 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(0,217,255,0.25), transparent);
+      bottom: -100px;
+      left: -100px;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(123,104,238,0.2), transparent);
+      top: 50%;
+      right: 10%;
+      animation-delay: -1s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-30px) rotate(120deg); }
+      66% { transform: translateY(15px) rotate(240deg); }
+    }
+
+    /* NAVBAR INSANITY */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 0;
+      z-index: 1000;
+      backdrop-filter: blur(20px) saturate(180%);
+      background: linear-gradient(135deg, 
+        rgba(12,13,20,0.7) 0%, 
+        rgba(20,21,28,0.6) 50%, 
+        rgba(12,13,20,0.7) 100%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-intense);
+    }
+    .navbar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: var(--glow-red);
+      transition: all 0.3s ease;
+    }
+    .brand:hover {
+      transform: scale(1.05);
+      filter: brightness(1.2);
+    }
+
+    .nav-btn {
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s;
+    }
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-blue);
+      color: var(--white);
+    }
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    /* HERO SECTION MADNESS */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(221,27,22,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(0,217,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(123,104,238,0.08) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      width: 100%;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* LOGO 3D INSANITY */
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .logo-3d {
+      width: 250px;
+      height: 250px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: logoSpin 20s linear infinite;
+    }
+
+    .logo-face {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      border: 2px solid var(--glass-border);
+      font-size: 3rem;
+      font-weight: 900;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .logo-face img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+    }
+
+    .logo-face:nth-child(1) {
+      background: linear-gradient(135deg, rgba(221,27,22,0.8), rgba(255,107,157,0.6));
+      transform: rotateY(0deg) translateZ(125px);
+      color: white;
+      box-shadow: var(--glow-red);
+    }
+    .logo-face:nth-child(2) {
+      background: linear-gradient(135deg, rgba(0,217,255,0.8), rgba(123,104,238,0.6));
+      transform: rotateY(90deg) translateZ(125px);
+      color: white;
+      box-shadow: var(--glow-blue);
+    }
+    .logo-face:nth-child(3) {
+      background: linear-gradient(135deg, rgba(255,107,157,0.8), rgba(221,27,22,0.6));
+      transform: rotateY(180deg) translateZ(125px);
+      color: white;
+    }
+    .logo-face:nth-child(4) {
+      background: linear-gradient(135deg, rgba(123,104,238,0.8), rgba(0,217,255,0.6));
+      transform: rotateY(-90deg) translateZ(125px);
+      color: white;
+    }
+
+    @keyframes logoSpin {
+      from { transform: rotateX(15deg) rotateY(0deg); }
+      to { transform: rotateX(15deg) rotateY(360deg); }
+    }
+
+    /* HERO TEXT EXPLOSION */
+    .hero-text {
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: linear-gradient(90deg, rgba(221,27,22,0.2), rgba(255,107,157,0.15));
+      border: 1px solid rgba(221,27,22,0.3);
+      border-radius: 50px;
+      color: var(--primary-glow);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.9;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, 
+        var(--white) 0%, 
+        var(--accent) 25%, 
+        var(--primary-glow) 50%, 
+        var(--accent2) 75%, 
+        var(--white) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      from { filter: drop-shadow(0 0 10px rgba(221,27,22,0.3)); }
+      to { filter: drop-shadow(0 0 30px rgba(0,217,255,0.4)); }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .highlight {
+      color: var(--primary-glow);
+      font-weight: 600;
+    }
+
+    /* FEATURE TAGS MADNESS */
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-tag {
+      padding: 0.5rem 1rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .feature-tag::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,217,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .feature-tag:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,217,255,0.3);
+    }
+
+    .feature-tag:hover::before {
+      left: 100%;
+    }
+
+    /* CTA BUTTONS INSANITY */
+    .cta-container {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary-insane {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(221,27,22,0.4);
+    }
+
+    .btn-primary-insane::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary-insane:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(221,27,22,0.6);
+    }
+
+    .btn-primary-insane:hover::before {
+      left: 100%;
+    }
+
+    .btn-outline-insane {
+      padding: 1rem 2rem;
+      background: var(--glass);
+      border: 2px solid var(--glass-border);
+      border-radius: 15px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-outline-insane:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--glow-blue);
+    }
+
+    /* STATS SIDEBAR */
+    .stats-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .stat-card {
+      padding: 1.5rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      text-align: center;
+      min-width: 140px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(0,217,255,0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+      opacity: 0;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: var(--glow-blue);
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
+      transform: rotate(45deg) translate(50%, 50%);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* MOBILE RESPONSIVE ENHANCEMENTS */
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+      }
+      
+      .logo-3d {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .logo-face {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .stats-sidebar {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-container {
+        padding: 0 1rem;
+      }
+
+      .brand {
+        font-size: 1.5rem;
+      }
+
+      .nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: clamp(2rem, 10vw, 4rem);
+      }
+      
+      .cta-container {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .btn-primary-insane,
+      .btn-outline-insane {
+        width: 100%;
+        max-width: 300px;
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+      }
+
+      .hero-content {
+        padding: 0 1rem;
+        gap: 1.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1rem, 4vw, 1.5rem);
+      }
+
+      .feature-tags {
+        justify-content: center;
+      }
+
+      .feature-tag {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+      }
+
+      .stat-card {
+        min-width: 120px;
+        padding: 1rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+      }
+
+      .logo-3d {
+        width: 150px;
+        height: 150px;
+      }
+
+      .logo-face {
+        width: 150px;
+        height: 150px;
+      }
+
+      .logo-face img {
+        width: 70%;
+        height: 70%;
+      }
+
+      .orb-1, .orb-2, .orb-3 {
+        width: 150px;
+        height: 150px;
+      }
+
+      .cursor, .cursor-trail {
+        display: none; /* Disable custom cursor on mobile for better touch experience */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 1.2rem;
+      }
+
+      .nav-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+      }
+
+      .hero-badge {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+      }
+
+      .stats-sidebar {
+        gap: 1rem;
+      }
+
+      .stat-card {
+        min-width: 100px;
+        padding: 0.8rem;
+      }
+
+      .stat-number {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-muted);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+
+  <!-- Floating Orbs -->
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+
+ <!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="brand">AngularJS Mastery</a>
+    <a href="new1.html" class="nav-btn">
+      <i class="fas fa-rocket"></i>
+      Start Learning
+    </a>
+  </div>
+</nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          🚀 NEW: Live Replay Debugger
+        </div>
+        
+        <h1 class="hero-title">
+          Master<br>
+          <span class="highlight">Angular</span><br>
+          Like a Boss
+        </h1>
+        
+        <p class="hero-subtitle">
+          Build real apps. Pass real tests. Get <span class="highlight">certified</span> with our interactive labs and boss-level challenges.
+        </p>
+        
+        <div class="feature-tags">
+          <div class="feature-tag">🎮 Interactive Playground</div>
+          <div class="feature-tag">🧠 Adaptive AI Hints</div>
+          <div class="feature-tag">👑 Boss Mode Quizzes</div>
+          <div class="feature-tag">⚡ Performance Labs</div>
+          <div class="feature-tag">🏆 Verified Certificates</div>
+        </div>
+        
+        <div class="cta-container">
+          <button class="btn-primary-insane" id="startBtn">
+            <i class="fas fa-play"></i>
+            Start Free Trial
+          </button>
+          <button class="btn-outline-insane" id="demoBtn">
+            <i class="fas fa-video"></i>
+            Watch Demo
+          </button>
+        </div>
+      </div>
+      
+      <div class="logo-container">
+        <div class="logo-3d">
+          <div class="logo-face"><img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="Angular Logo"></div>
+          <div class="logo-face"><img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="Angular Logo"></div>
+          <div class="logo-face"><img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="Angular Logo"></div>
+          <div class="logo-face"><img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="Angular Logo"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="stats-sidebar">
+      <div class="stat-card">
+        <div class="stat-number">70+</div>
+        <div class="stat-label">Lessons</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">120+</div>
+        <div class="stat-label">Challenges</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Practice</div>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <i class="fas fa-chevron-down fa-2x"></i>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    // Custom cursor
+    const cursor = document.querySelector('.cursor');
+    const trails = [];
+    
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX - 10 + 'px';
+      cursor.style.top = e.clientY - 10 + 'px';
+      
+      // Create trail
+      const trail = document.createElement('div');
+      trail.className = 'cursor-trail';
+      trail.style.left = e.clientX - 2 + 'px';
+      trail.style.top = e.clientY - 2 + 'px';
+      document.body.appendChild(trail);
+      
+      trails.push(trail);
+      
+      setTimeout(() => {
+        trail.remove();
+        trails.shift();
+      }, 500);
+      
+      gsap.to(trail, {
+        opacity: 0,
+        scale: 0,
+        duration: 0.5,
+        ease: "power2.out"
+      });
+    });
+
+    // Interactive elements cursor effects
+    document.querySelectorAll('button, .nav-btn, .feature-tag').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'scale(1.5)';
+        cursor.style.backgroundColor = 'rgba(0,217,255,0.3)';
+      });
+      
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'scale(1)';
+        cursor.style.backgroundColor = 'transparent';
+      });
+    });
+
+    // Enhanced animations
+    gsap.set('.hero-text > *', { y: 50, opacity: 0 });
+    gsap.set('.logo-3d', { rotationY: -180, scale: 0.5, opacity: 0 });
+    gsap.set('.stat-card', { x: 100, opacity: 0 });
+
+    const tl = gsap.timeline({ delay: 0.5 });
+    
+    tl.to('.hero-badge', { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)" })
+      .to('.hero-title', { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.5")
+      .to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, "-=0.7")
+      .to('.feature-tags .feature-tag', { 
+        y: 0, 
+        opacity: 1, 
+        duration: 0.6, 
+        ease: "back.out(1.7)",
+        stagger: 0.1 
+      }, "-=0.5")
+      .to('.cta-container > *', { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)", stagger: 0.2 }, "-=0.3")
+      .to('.logo-3d', { rotationY: 0, scale: 1, opacity: 1, duration: 1.2, ease: "back.out(1.7)" }, "-=1")
+      .to('.stat-card', { x: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)", stagger: 0.2 }, "-=0.8");
+
+    // Button interactions
+    document.getElementById('startBtn').addEventListener('click', () => {
+      gsap.to('#startBtn', {
+        scale: 0.95,
+        duration: 0.1,
+        yoyo: true,
+        repeat: 1
+      });
+      
+      // Particle explosion effect
+      for(let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'absolute';
+        particle.style.width = '4px';
+        particle.style.height = '4px';
+        particle.style.backgroundColor = '#dd1b16';
+        particle.style.borderRadius = '50%';
+        particle.style.pointerEvents = 'none';
+        particle.style.left = '50%';
+        particle.style.top = '50%';
+        particle.style.zIndex = '9999';
+        document.getElementById('startBtn').appendChild(particle);
+        
+        gsap.to(particle, {
+          x: (Math.random() - 0.5) * 200,
+          y: (Math.random() - 0.5) * 200,
+          opacity: 0,
+          scale: 0,
+          duration: 1,
+          ease: "power2.out",
+          onComplete: () => particle.remove()
+        });
+      }
+    });
+
+    // Logo 3D hover effect
+    document.querySelector('.logo-3d').addEventListener('mouseenter', () => {
+      gsap.to('.logo-3d', {
+        rotationX: 25,
+        rotationY: 25,
+        scale: 1.1,
+        duration: 0.5,
+        ease: "power2.out"
+      });
+    });
+
+    document.querySelector('.logo-3d').addEventListener('mouseleave', () => {
+      gsap.to('.logo-3d', {
+        rotationX: 15,
+        rotationY: 0,
+        scale: 1,
+        duration: 0.5,
+        ease: "power2.out"
+      });
+    });
+
+    // Parallax scroll effects
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const rate = scrolled * -0.5;
+      
+      document.querySelector('.hero-bg').style.transform = `translateY(${rate}px)`;
+      document.querySelectorAll('.floating-orb').forEach((orb, index) => {
+        orb.style.transform = `translateY(${rate * (index + 1) * 0.3}px)`;
+      });
+    });
+
+    // Auto-rotate stats
+    let currentStat = 0;
+    const stats = document.querySelectorAll('.stat-card');
+    
+    setInterval(() => {
+      stats[currentStat].style.transform = 'translateY(-5px) scale(1.05)';
+      stats[currentStat].style.boxShadow = '0 0 40px rgba(0,217,255,0.4)';
+      
+      setTimeout(() => {
+        stats[currentStat].style.transform = 'translateY(0) scale(1)';
+        stats[currentStat].style.boxShadow = 'none';
+      }, 1000);
+      
+      currentStat = (currentStat + 1) % stats.length;
+    }, 2000);
+  </script>
+</body>
+</html>
